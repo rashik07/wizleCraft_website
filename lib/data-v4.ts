@@ -19,7 +19,10 @@ export function isReal(value: unknown): boolean {
 export const canShow = (value: unknown) => PREVIEW || isReal(value);
 const publishable = <T,>(items: T[]) => items.filter(canShow);
 
-/** Every field is required: a number with a gap in its receipt is not proof. */
+/**
+ * The evidence behind a number. Only source and period show on the page. The
+ * rest is our own check: a number with a gap here is not published.
+ */
 export type Receipt = {
   id: string;
   partner: string;

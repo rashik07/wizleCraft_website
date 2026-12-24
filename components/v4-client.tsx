@@ -3,15 +3,13 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { isReal, PREVIEW, type Figure } from "@/lib/data-v4";
-import { Media, ReceiptCard } from "./v4";
+import { Media } from "./v4";
 
 /* ---------- dashboard preview ---------- */
 
 const SCREENS = ["Overview", "Tracking", "Tests", "Sources", "Weekly notes"];
 
 export function Dashboard({ metrics, chart, chartNote }: { metrics: Figure[]; chart: string; chartNote: string }) {
-  const [open, setOpen] = useState<number | null>(null);
-  const panel = useId();
   return (
     <div className="overflow-hidden rounded-card border border-line bg-white shadow-[0_24px_60px_rgba(22,15,51,0.10)]">
       <div className="flex items-center gap-2 border-b border-line px-5 py-4">
@@ -30,28 +28,12 @@ export function Dashboard({ metrics, chart, chartNote }: { metrics: Figure[]; ch
         </ul>
         <div className="p-4 md:p-6">
           <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-            {metrics.map((m, i) => (
-              <button
-                key={m.label}
-                type="button"
-                aria-expanded={open === i}
-                aria-controls={panel}
-                onClick={() => setOpen(open === i ? null : i)}
-                className={`rounded-control border-2 p-4 text-left transition-colors duration-150 ease-out hover:border-electric ${open === i ? "border-violet" : "border-line"}`}
-              >
-                <span className="pixel block lowercase text-eyebrow">{m.label}</span>
-                <span className="mt-1.5 block text-[26px] font-extrabold leading-tight tracking-[-0.02em]">{m.value}</span>
-                <span className="mt-2 block text-[14px] font-semibold underline underline-offset-4">{open === i ? "Hide receipt" : "Show receipt"}</span>
-              </button>
-            ))}
-          </div>
-          <div id={panel} role="status">
-            {open !== null && (
-              <div className="pt-4">
-                <p className="mb-2 text-[15px] font-bold">{metrics[open].label}</p>
-                <ReceiptCard receipt={metrics[open].receipt} />
+            {metrics.map((m) => (
+              <div key={m.label} className="rounded-control border border-line p-4">
+                <p className="pixel lowercase text-eyebrow">{m.label}</p>
+                <p className="mt-1.5 text-[26px] font-extrabold leading-tight tracking-[-0.02em]">{m.value}</p>
               </div>
-            )}
+            ))}
           </div>
           <Media src={chart} alt="Revenue over time" className="mt-3 h-56 rounded-control md:h-72" />
           <p className="pixel mt-3 lowercase text-eyebrow">{chartNote}</p>

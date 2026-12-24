@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BOOK, contact, isReal, canShow, legal, nav, trustPage, type Case, type Figure, type Industry, type Receipt } from "@/lib/data-v4";
+import { BOOK, contact, isReal, canShow, legal, nav, trustPage, type Case, type Figure, type Industry } from "@/lib/data-v4";
 import { services } from "@/lib/data";
 import { Logo } from "./brand";
 
@@ -54,63 +54,12 @@ export function Media({ src, alt, dark = false, className = "" }: { src: string;
   );
 }
 
-/* ---------- proof receipts ---------- */
-
-const ROWS: [keyof Receipt, string][] = [
-  ["partner", "growth partner"],
-  ["before", "before"],
-  ["after", "after"],
-  ["period", "period"],
-  ["comparedWith", "compared with"],
-  ["source", "source system"],
-  ["method", "method"],
-  ["sample", "sample"],
-  ["alsoChanged", "what else changed"],
-  ["checkedBy", "checked by"],
-];
-
-export function ReceiptCard({ receipt, href }: { receipt: Receipt; href?: string }) {
+/** Source and period: goes with every number. */
+export function Source({ figure, dark = false, className = "mt-2" }: { figure: Figure; dark?: boolean; className?: string }) {
   return (
-    <div className="@container w-full max-w-[460px] border-2 border-b-0 border-ink bg-white text-ink">
-      <div className="border-b-2 border-dashed border-ink p-5">
-        <div className="flex items-baseline justify-between gap-4">
-          <p className="statement text-[26px]">Receipt</p>
-          <p className="pixel lowercase text-eyebrow">no. {receipt.id}</p>
-        </div>
-        <dl className="mt-3">
-          {ROWS.map(([key, label]) => (
-            <div key={key} className="border-b border-dashed border-eyebrow/40 py-2 @xs:flex @xs:items-baseline @xs:justify-between @xs:gap-4">
-              <dt className="pixel shrink-0 lowercase text-eyebrow">{label}</dt>
-              <dd className="text-[14px] font-semibold leading-snug @xs:text-right">{receipt[key]}</dd>
-            </div>
-          ))}
-        </dl>
-        {href && (
-          <div className="mt-2">
-            <Underlined href={href}>Read the full case</Underlined>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
-/** Goes under every number. A native disclosure, so it works without JavaScript. */
-export function ShowReceipt({ figure, href, dark = false, button = false }: { figure: Figure; href?: string; dark?: boolean; button?: boolean }) {
-  const look = button
-    ? `press h-12 rounded-control px-5 ${dark ? "bg-white text-ink" : "bg-violet text-white"}`
-    : `min-h-11 underline underline-offset-4 ${dark ? "text-white hover:text-mint" : "text-ink hover:text-electric"}`;
-  return (
-    <details className="group/receipt">
-      <summary className={`inline-flex w-fit cursor-pointer items-center text-[15px] font-bold ${look}`}>
-        <span className="group-open/receipt:hidden">Show receipt</span>
-        <span className="hidden group-open/receipt:inline">Hide receipt</span>
-        <span className="sr-only"> for {figure.label}</span>
-      </summary>
-      <div className="pt-3">
-        <ReceiptCard receipt={figure.receipt} href={href} />
-      </div>
-    </details>
+    <Label dark={dark} className={className}>
+      source: {figure.receipt.source} · {figure.receipt.period}
+    </Label>
   );
 }
 
@@ -206,10 +155,7 @@ export function FeaturedCase({ c }: { c: Case }) {
         </Label>
         <p className="mt-3 font-display text-[88px] leading-none md:text-[120px]">{figure.value}</p>
         <p className="mt-2 text-[18px] font-semibold">{figure.label}</p>
-        <Label dark className="mb-5 mt-2">
-          source: {figure.receipt.source} · {figure.receipt.period}
-        </Label>
-        <ShowReceipt figure={figure} href={caseHref(c)} dark button />
+        <Source figure={figure} dark />
       </div>
       <div className="flex flex-col p-6 md:p-10">
         <Label>{c.partner}</Label>
@@ -231,11 +177,8 @@ export function SmallCase({ c }: { c: Case }) {
       <p className="mt-2 text-[17px] font-bold">
         {figure.label} · {c.partner}
       </p>
-      <Label className="mt-2">
-        source: {figure.receipt.source} · {figure.receipt.period}
-      </Label>
-      <div className="mt-3 flex flex-wrap items-start gap-x-6">
-        <ShowReceipt figure={figure} />
+      <Source figure={figure} />
+      <div className="mt-3">
         <Underlined href={caseHref(c)}>Read the case study</Underlined>
       </div>
     </article>

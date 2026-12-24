@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { FrameSection, InnerPage, Label, Media, PageTitle, ShowReceipt } from "@/components/v4";
+import { FrameSection, InnerPage, Label, Media, PageTitle, Source } from "@/components/v4";
 import { allCases, cases, isReal } from "@/lib/data-v4";
 
 export function generateStaticParams() {
@@ -28,8 +28,8 @@ export default async function CasePage({ params }: PageProps<"/v4/proof/[slug]">
         {c.figures.map((f) => (
           <li key={f.label} className="rounded-card border border-line p-6">
             <p className="font-display text-[64px] leading-none">{f.value}</p>
-            <p className="mb-2 mt-2 text-[17px] font-bold">{f.label}</p>
-            <ShowReceipt figure={f} />
+            <p className="mt-2 text-[17px] font-bold">{f.label}</p>
+            <Source figure={f} />
           </li>
         ))}
       </ul>

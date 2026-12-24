@@ -15,8 +15,8 @@ import {
   MobileBar,
   OrganicVisual,
   SearchVisual,
-  ShowReceipt,
   SmallCase,
+  Source,
   Statement,
   Underlined,
 } from "@/components/v4";
@@ -136,10 +136,7 @@ export default function LandingV4() {
               <div className="border-l-4 border-electric pl-6 lg:col-span-5 lg:pl-8">
                 <p className="font-display text-[96px] leading-none md:text-[120px]">{gapFigure.value}</p>
                 <p className="mt-2 text-[18px] font-semibold">{gapFigure.label}</p>
-                <Label className="mb-2 mt-2">
-                  source: {gapFigure.receipt.source} · {gapFigure.receipt.period}
-                </Label>
-                <ShowReceipt figure={gapFigure} />
+                <Source figure={gapFigure} />
               </div>
             )}
           </div>
