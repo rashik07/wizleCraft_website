@@ -11,14 +11,15 @@ const versions = [
   { label: "V1", href: "/" },
   { label: "V2", href: "/v2" },
   { label: "V3", href: "/v3" },
+  { label: "V4", href: "/v4" },
 ];
 
 /** Landing page version switcher (prototype review aid). */
-function VersionSwitch({ pathname, className = "" }: { pathname: string; className?: string }) {
+export function VersionSwitch({ pathname, className = "" }: { pathname: string; className?: string }) {
   return (
     <nav aria-label="Landing page versions" className={`items-center rounded-full border border-line bg-white p-1 ${className}`}>
       {versions.map((v) => {
-        const active = pathname === v.href;
+        const active = pathname === v.href || (v.href !== "/" && pathname.startsWith(v.href + "/"));
         return (
           <Link
             key={v.href}

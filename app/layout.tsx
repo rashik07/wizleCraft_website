@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Anton, Inter, Silkscreen } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { V4Footer } from "@/components/v4";
+import { ByVersion, V4Header } from "@/components/v4-chrome";
 import "./globals.css";
 
 const anton = Anton({ variable: "--font-anton", weight: "400", subsets: ["latin"] });
@@ -27,11 +29,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Header />
+        <ByVersion v4={<V4Header />}>
+          <Header />
+        </ByVersion>
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer />
+        <ByVersion v4={<V4Footer />}>
+          <Footer />
+        </ByVersion>
       </body>
     </html>
   );

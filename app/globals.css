@@ -166,6 +166,12 @@ body {
   animation: arrive 240ms ease-out both;
 }
 
+/* v4: clear the sticky header, and the phone bar at the bottom */
+.v4 section[id] { scroll-margin-top: 72px; }
+.v4-anchor { scroll-margin-top: 96px; }
+html:has(.v4-bar) { scroll-padding-bottom: 96px; }
+html:has(dialog[open]) { overflow: hidden; }
+
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 details[open] .faq-plus { transform: rotate(45deg); }
